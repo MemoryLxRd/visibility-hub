@@ -52,6 +52,11 @@ Captured in offline **Demo Mode** (`[DEMO]`, no SSH connections, Telegram reques
 ### Diagnostics (Dry-Run / Status)
 ![Visibility Hub Wizard — Diagnostics](docs/screenshots/3_EN.png)
 
+### Grafana Dashboard (EN)
+![Visibility Hub Grafana Dashboard — Monitoring & Control](docs/screenshots/dashboard_en.png)
+
+*Grafana dashboard captured in kiosk mode using the local dev sandbox (`dev/mock_exporter.py`).*
+
 ---
 
 ## Quick Start

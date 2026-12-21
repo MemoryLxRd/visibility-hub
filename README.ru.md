@@ -52,6 +52,11 @@ Visibility Hub жёстко разделяет контуры наблюдени
 ### Диагностика (Dry-Run / Status)
 ![Мастер Visibility Hub — Диагностика](docs/screenshots/3_RU.png)
 
+### Дашборд Grafana (RU)
+![Дашборд Grafana Visibility Hub — Мониторинг и управление](docs/screenshots/dashboard_ru.png)
+
+*Дашборд Grafana снят в режиме kiosk на локальном dev-стенде (`dev/mock_exporter.py`).*
+
 ---
 
 ## Быстрый старт
