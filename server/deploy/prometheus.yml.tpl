@@ -14,3 +14,7 @@ scrape_configs:
   - job_name: "prometheus"
     static_configs:
       - targets: ["127.0.0.1:${PROMETHEUS_PORT}"]
+
+  - job_name: "node_exporter"
+    static_configs:
+      - targets: ["127.0.0.1:${NODE_EXPORTER_PORT}"]
