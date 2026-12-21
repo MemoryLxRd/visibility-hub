@@ -12,11 +12,26 @@ STATE = {
     "amn0_tx_bytes": 1024 * 1024 * 35,
 }
 
+CPU_STATE = {
+    "last_ts": time.monotonic(),
+    "idle": 1000.0,
+    "user": 200.0,
+    "system": 80.0,
+}
+
 
 class MetricsHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/metrics":
-            cpu_vds1 = round(random.uniform(12.0, 38.5), 2)
+            now_mono = time.monotonic()
+            dt = max(0.0, now_mono - CPU_STATE["last_ts"])
+            CPU_STATE["last_ts"] = now_mono
+            busy_ratio = random.uniform(0.15, 0.35)
+            CPU_STATE["idle"] += dt * (1.0 - busy_ratio)
+            CPU_STATE["user"] += dt * busy_ratio * 0.75
+            CPU_STATE["system"] += dt * busy_ratio * 0.25
+
+            cpu_vds1 = round(busy_ratio * 100.0, 2)
             cpu_vds2 = round(random.uniform(8.0, 25.0), 2)
             mem_total_vds1 = 2048 * 1024 * 1024
             mem_avail_vds1 = random.randint(850, 1200) * 1024 * 1024
@@ -36,6 +51,9 @@ class MetricsHandler(BaseHTTPRequestHandler):
             metrics = [
                 f'mock_node_cpu_usage{{node="vds-1"}} {cpu_vds1}',
                 f'mock_node_cpu_usage{{node="vds-2"}} {cpu_vds2}',
+                f'node_cpu_seconds_total{{node="vds-1",cpu="0",mode="idle"}} {CPU_STATE["idle"]:.4f}',
+                f'node_cpu_seconds_total{{node="vds-1",cpu="0",mode="user"}} {CPU_STATE["user"]:.4f}',
+                f'node_cpu_seconds_total{{node="vds-1",cpu="0",mode="system"}} {CPU_STATE["system"]:.4f}',
                 f'node_memory_MemTotal_bytes{{node="vds-1"}} {mem_total_vds1}',
                 f'node_memory_MemAvailable_bytes{{node="vds-1"}} {mem_avail_vds1}',
                 f'node_memory_MemTotal_bytes{{node="vds-2"}} {mem_total_vds2}',
@@ -51,6 +69,7 @@ class MetricsHandler(BaseHTTPRequestHandler):
                 f'node_network_transmit_bytes_total{{node="vds-1",device="amn0"}} {STATE["amn0_tx_bytes"]}',
                 f'node_systemd_unit_state{{node="vds-1",name="app.service",project="project-1",state="active"}} {STATE["app_service"]}',
                 f'node_systemd_unit_state{{node="vds-2",name="secondary-app.service",project="project-2",state="active"}} {STATE["secondary_service"]}',
+                f'node_network_up{{node="vds-1",device="amn0"}} {STATE["amn0_tunnel"]}',
                 f'mock_vpn_interface_up{{node="vds-1",interface="amn0"}} {STATE["amn0_tunnel"]}',
                 f'mock_vpn_handshake_seconds{{node="vds-1",interface="amn0"}} {handshake_age}',
                 f'backup_last_success_timestamp{{project="project-1"}} {STATE["backup_timestamp"]}'
