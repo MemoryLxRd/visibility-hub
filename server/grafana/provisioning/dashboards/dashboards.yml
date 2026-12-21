@@ -1,0 +1,24 @@
+apiVersion: 1
+
+providers:
+  - name: "Visibility Hub (RU)"
+    orgId: 1
+    folder: "Visibility Hub (RU)"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: false
+    options:
+      path: "$GF_PATHS_PROVISIONING/dashboards/ru"
+      foldersFromFilesStructure: false
+
+  - name: "Visibility Hub (EN)"
+    orgId: 1
+    folder: "Visibility Hub (EN)"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: false
+    options:
+      path: "$GF_PATHS_PROVISIONING/dashboards/en"
+      foldersFromFilesStructure: false

@@ -1,0 +1,11 @@
+groups:
+  - name: backup_alerts
+    rules:
+      - alert: BackupOverdue
+        expr: (time() - backup_last_success_timestamp) > 90000
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database backup overdue for {{ $labels.project }}"
+          description: "Last successful backup for project {{ $labels.project }} is older than 25 hours (> 90000s)."

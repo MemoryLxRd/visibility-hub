@@ -1,0 +1,45 @@
+﻿# Секреты и локальные конфигурации
+.env
+*.env
+!.env.example
+wizard/wizard.env
+!wizard/wizard.env.example
+secrets/
+*.pem
+*.key
+*.ppk
+config.local.json
+
+# Динамические боевые цели с реальными IP серверов
+server/prometheus/targets/nodes/*.json
+server/prometheus/targets/projects/*.json
+!server/prometheus/targets/**/.gitkeep
+
+# Python и виртуальные окружения
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+
+# Сборка мастера (.exe)
+wizard/build/
+wizard/dist/
+*.spec
+
+# Данные локального dev-стенда и логи
+dev/data/
+dev/bin/
+logs/
+*.log
+wizard_run.log
+*.sqlite3
+*.db
+
+# IDE и системные файлы
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
